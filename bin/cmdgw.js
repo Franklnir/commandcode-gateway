@@ -2,9 +2,9 @@
 // Launcher untuk pemasangan npm global: `npm i -g cmd-gateway`.
 // npm membuat cmdgw.cmd di Windows secara otomatis dari entry "bin" ini.
 import path from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
-const here = path.dirname(new URL(import.meta.url).pathname)
+const here = path.dirname(fileURLToPath(import.meta.url))
 const entry = path.join(path.dirname(here), 'src', 'index.js')
 
 import(pathToFileURL(entry).href).catch((err) => {

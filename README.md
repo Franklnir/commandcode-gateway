@@ -334,7 +334,7 @@ commandcode-gateway/
 ```
 
 ```bash
-npm test              # ~190 assertions, fast, no cmd needed
+npm test              # 221 assertions, fast, no cmd needed
 npm run test:smoke    # calls the real cmd
 ```
 

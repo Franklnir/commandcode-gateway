@@ -2,9 +2,11 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 const isWindows = process.platform === 'win32'
 export const SERVICE_NAME = 'cmd-gateway'
+const PROJECT_DIR = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 
 export function unitPath() {
   const base = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config')
@@ -61,8 +63,7 @@ function taskExists(plan) {
 
 export function isInstalled() {
   if (isWindows) {
-    const projectDir = path.dirname(path.dirname(new URL(import.meta.url).pathname))
-    return taskExists(windowsPlan({ projectDir }))
+    return taskExists(windowsPlan({ projectDir: PROJECT_DIR }))
   }
   return fs.existsSync(unitPath())
 }

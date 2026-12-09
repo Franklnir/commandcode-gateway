@@ -334,7 +334,7 @@ commandcode-gateway/
 ```
 
 ```bash
-npm test              # ~190 asersi, cepat, tanpa cmd
+npm test              # 221 asersi, cepat, tanpa cmd
 npm run test:smoke    # panggil cmd asli
 ```
 
