@@ -241,8 +241,13 @@ function fakeIO(lines, delay = 15) {
   const r = mkReply()
   await bot.handle({ provider: 'telegram', chatKey: 'tg:1', userId: 1, text: '/pair', reply: r })
   const file = path.join(config.dataDir, 'pairing.json')
-  const mode = fs.statSync(file).mode & 0o777
-  check('pairing.json mode 0600', mode === 0o600)
+  if (process.platform === 'win32') {
+    // Windows tidak punya mode POSIX; yang penting file ada dan tidak plaintext.
+    check('pairing.json dibuat', fs.existsSync(file))
+  } else {
+    const mode = fs.statSync(file).mode & 0o777
+    check('pairing.json mode 0600', mode === 0o600, mode.toString(8))
+  }
   const raw = fs.readFileSync(file, 'utf8')
   check('kode tidak tersimpan plaintext', !raw.includes(codeFrom(r.out)))
 }

@@ -52,9 +52,12 @@ export class Pairing {
     const tmp = `${this.file}.${process.pid}.tmp`
     fs.writeFileSync(tmp, JSON.stringify(this.state, null, 2) + '\n', { mode: 0o600 })
     fs.renameSync(tmp, this.file)
-    try {
-      fs.chmodSync(this.file, 0o600)
-    } catch {}
+    // Windows tidak punya mode POSIX; chmod hanya berlaku di Linux/macOS.
+    if (process.platform !== 'win32') {
+      try {
+        fs.chmodSync(this.file, 0o600)
+      } catch {}
+    }
   }
 
   #key(platform, userId) {

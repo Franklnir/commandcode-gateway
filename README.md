@@ -269,6 +269,7 @@ WhatsApp / Telegram
 5. **Point `workdir` at a project folder**, not `$HOME`.
 6. **WhatsApp tokens and sessions are full credentials.** `data/wa-auth/` equals a WhatsApp login; never share it.
 7. **`/send` only sends files inside the workdir.** `../` and absolute paths outside it are rejected.
+8. **File modes are POSIX-only.** `data/pairing.json` and `data/env` are written with mode `0600` on Linux/macOS. Windows has no POSIX modes — restrict the folder with NTFS permissions if the machine is shared.
 
 ---
 
