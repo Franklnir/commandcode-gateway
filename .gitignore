@@ -1,0 +1,12 @@
+node_modules/
+data/
+config.json
+*.log
+wa-media/
+.env
+.env.*
+*.tgz
+.DS_Store
+Thumbs.db
+
+.commandcode/

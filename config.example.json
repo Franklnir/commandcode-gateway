@@ -1,0 +1,14 @@
+{
+  "workdir": null,
+  "model": null,
+  "effort": null,
+  "yolo": false,
+  "language": "en",
+  "telegram": { "enabled": false, "token": "" },
+  "whatsapp": {
+    "enabled": true,
+    "mode": "self-chat",
+    "groups": false,
+    "mentionOnly": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "cmd-gateway",
+  "version": "1.0.0",
+  "description": "Chat with Command Code from WhatsApp or Telegram — headless agent sessions, per-chat context, media, and slash commands.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "cmdgw": "bin/cmdgw.js",
+    "cgw": "bin/cmdgw.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "start.sh",
+    "start.bat",
+    "config.example.json",
+    "README.md",
+    "README.id.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "wa": "node src/index.js --only whatsapp",
+    "tg": "node src/index.js --only telegram",
+    "test": "node test/unit.js && node test/whatsapp.js && node test/service.js && node test/shim.js && node test/state.js && node test/media.js && node test/service-win.js",
+    "test:smoke": "node test/smoke.js",
+    "test:wa": "node test/whatsapp.js"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "keywords": [
+    "command-code",
+    "whatsapp",
+    "telegram",
+    "gateway",
+    "ai-agent",
+    "baileys",
+    "headless"
+  ],
+  "license": "MIT",
+  "author": "Franklnir",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Franklnir/commandcode-gateway.git"
+  },
+  "homepage": "https://github.com/Franklnir/commandcode-gateway#readme",
+  "bugs": {
+    "url": "https://github.com/Franklnir/commandcode-gateway/issues"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.1.0",
+    "cross-spawn": "^8.0.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
