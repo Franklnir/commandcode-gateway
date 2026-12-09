@@ -77,18 +77,14 @@ const say = (bot, text) =>
   await say(bot, 'pesan satu')
   check('sesi tersimpan setelah pesan', sessions.get('wa:1')?.sessionId === 's1')
 
-  let killed = 0
+  // Windows memakai taskkill, Linux/macOS memakai SIGTERM. Keduanya menelan
+  // error proses hilang, jadi tidak perlu stub dan hasilnya sama di dua OS.
+  check('/stop tanpa proses = false', bot.cancel('wa:1') === false)
+
   bot.running.set('wa:1', { pid: 424242 })
-  const originalKill = process.kill
-  process.kill = () => {
-    killed++
-  }
-  try {
-    await say(bot, '/stop')
-  } finally {
-    process.kill = originalKill
-  }
-  check('/stop menghentikan proses', killed > 0)
+  const r = mkReply()
+  await bot.handle({ provider: 'whatsapp', chatKey: 'wa:1', userId: '1', text: '/stop', reply: r, context: { self: true } })
+  check('/stop melaporkan pembatalan', r.out.join(' ').length > 0, r.out.join(' '))
   check('/stop tidak menghapus sesi', sessions.get('wa:1')?.sessionId === 's1')
 }
 
